@@ -99,17 +99,17 @@ fields: {
 }
 ```
 
-  * fields[name].rule <em>{String}</em>
-       字段的验证规则，多个规则用分号（;）分隔，支持使用方括号（[ ]）或者圆括号（( )）传参。<a href="#plugin_rule">查看内置规则</a> 
-  * fields[name].msg <em>{Object}</em>
+  * fields[name].rule `{String}`  
+        字段的验证规则，多个规则用分号（;）分隔，支持使用方括号（[ ]）或者圆括号（( )）传参。
+  * fields[name].msg `{Object}`  
         自定义字段中每个规则的错误消息
-  * fields[name].tip <em>{String}</em>
+  * fields[name].tip `{String}`  
         自定义获得焦点时的友好提示信息
-  * fields[name].ok <em>{String}</em>
+  * fields[name].ok `{String}`  
         自定义字段验证成功后显示的消息
-  * fields[name].timely <em>{Boolean}</em>
+  * fields[name].timely `{Boolean}`  
         是否启用实时验证，默认值继承自options的timely参数
-  * fields[name].target <em>{jqSelector}</em>
+  * fields[name].target `{jqSelector}`  
         验证当前字段，但是实际上在target的元素上提示错误消息，  
         如果目标元素是消息的容器，即有className:"msg-box"，那么依据消息容器的配置来显示；  
         其他情况下都是以target元素为基准点，插入一条消息
@@ -225,17 +225,17 @@ fields: {
 }
 ```
 
-  * fields[name].rule <em>{String}</em>
+  * fields[name].rule `{String}`
        字段的验证规则，多个规则用分号（;）分隔，支持使用方括号（[ ]）或者圆括号（( )）传参。<a href="#plugin_rule">查看内置规则</a> 
-  * fields[name].msg <em>{Object}</em>
+  * fields[name].msg `{Object}`
         自定义字段中每个规则的错误消息
-  * fields[name].tip <em>{String}</em>
+  * fields[name].tip `{String}`
         自定义获得焦点时的友好提示信息
-  * fields[name].ok <em>{String}</em>
+  * fields[name].ok `{String}`
         自定义字段验证成功后显示的消息
-  * fields[name].timely <em>{Boolean}</em>
+  * fields[name].timely `{Boolean}`
         是否启用实时验证，默认值继承自options的timely参数
-  * fields[name].target <em>{jqSelector}</em>
+  * fields[name].target `{jqSelector}`
         验证当前字段，但是实际上在target的元素上提示错误消息，  
         如果目标元素是消息的容器，即有className:"msg-box"，那么依据消息容器的配置来显示；  
         其他情况下都是以target元素为基准点，插入一条消息
