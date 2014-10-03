@@ -2,14 +2,14 @@
 First of all, ensure that you had included [jQuery](http://jquery.com/) (1.7+).  
 Then you can choose one of the following three ways to include plug-in:  
 
-##### Include directly (Global)
+#### way 1: Include directly (Global)
 Just add a script, pass a parameter named "local", and the value is your local filename.
 
 ```html
 <script src="path/to/validator/jquery.validator.js?local=en"></script>
 ```
 
-#### Included by [RequireJS](http://requirejs.org/) (AMD)
+#### way 2: Included by [RequireJS](http://requirejs.org/) (AMD)
 You can only use the local setting file as entry.  
 eg. If you use English, and you will use `local/en.js`
 
@@ -21,7 +21,7 @@ requirejs.config({
 });
 ```
 
-#### Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
+#### way 3: Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
 You can only use the local setting file as entry.  
 eg. If you use Chinese, and you will use `local/zh_CN.js`
 
@@ -33,12 +33,18 @@ seajs.config({
 });
 ```
 
-## Initialization validation
-Two ways (JS initialization or DOM bindings), form validation can be achieved:  
+## Initialize Form Validation
+You can use JS initialization or DOM bindings, even mixed two way.
 
-#### JS initialization
-Example:
+#### way 1: DOM bindings
+```html
+<form id="form1" action="register.php">
+    <label>Email</label><input type="email" name="email" data-rule="required;email">
+    <label>Password</label><input type="password" name="pwd" data-rule="required;length(6~16)">
+</form>
+```
 
+#### way 2: JS initialization
 ```html
 <form id="form1" action="register.php">
     <label>Email</label><input type="email" name="email">
@@ -54,19 +60,21 @@ $('#form1').validator({
     }
 });
 ```
-#### DOM bindings
-Example:
 
+#### way 3: DOM bindings with JS initialization
 ```html
 <form id="form1" action="register.php">
     <label>Email</label><input type="email" name="email" data-rule="required;email">
     <label>Password</label><input type="password" name="pwd" data-rule="required;length(6~16)">
 </form>
 ```
+```js
+$('#form1').validator();
+```
 
-## Submit form
+## Submit Form
 - If you initialization form validation by DOM bindings (like above example), this will be a native submit (page will reload after the submiting).  
-- If you are use `valid` parameter or use `valid.form` event, form will not be submited after the form is valid. you should submit the form by yourself. Use native submit or ajax submit ? Look at your needs. For example:  
+- If you use `valid` parameter or `valid.form` event, form will not be automatically submited after the form is valid. you should submit the form by yourself. Use native submit or ajax submit ? Look at your needs. For example:
 ```js
 $('#form1').validator({
     fields: {
@@ -78,5 +86,11 @@ $('#form1').validator({
         // use native submit or ajax submit, look at your needs.
         form.submit();
     }
+});
+```
+Another example that use `valid.form` event to submit form.
+```js
+$('#form1').on('valid.form', function(e){
+    $(e.target).ajaxSubmit();
 });
 ```
