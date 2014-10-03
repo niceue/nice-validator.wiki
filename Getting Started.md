@@ -2,13 +2,13 @@
 First of all, ensure that you had included [jQuery](http://jquery.com/) (1.7+).  
 Then you can choose one of the following three ways to include plug-in:  
 
-####1. Include directly (Global)
+#### Include directly (Global)
 Just add a script, pass a parameter named "local", and the value is your local filename.
 ```html
 <script src="path/to/validator/jquery.validator.js?local=en"></script>
 ```
 
-####2. Included by [RequireJS](http://requirejs.org/) (AMD)
+#### Included by [RequireJS](http://requirejs.org/) (AMD)
 You can only use the local setting file as entry.  
 eg. If you use English, and you will use `local/en.js`
 ```js
@@ -19,7 +19,7 @@ requirejs.config({
 });
 ```
 
-####3. Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
+#### Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
 You can only use the local setting file as entry.  
 eg. If you use English, and you will use `local/zh_CN.js`
 ```js
@@ -33,7 +33,7 @@ seajs.config({
 ## Usage
 Two ways (JS initialization or DOM bindings), form validation can be achieved:  
 
-####1. JS initialization
+#### JS initialization
 Example:
 
 ```html
@@ -52,7 +52,7 @@ $('#form1').validator({
 });
 
 ```
-####2. DOM bindings
+#### DOM bindings
 Example:
 
 ```html
