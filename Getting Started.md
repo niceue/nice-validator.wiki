@@ -2,14 +2,14 @@
 First of all, ensure that you had included [jQuery](http://jquery.com/) (1.7+).  
 Then you can choose one of the following three ways to include plug-in:  
 
-##### way 1: Include directly (Global)
+#### way 1: Include directly (Global)
 Just add a script, pass a parameter named "local", and the value is your local filename.
 
 ```html
 <script src="path/to/validator/jquery.validator.js?local=en"></script>
 ```
 
-##### way 2: Included by [RequireJS](http://requirejs.org/) (AMD)
+#### way 2: Included by [RequireJS](http://requirejs.org/) (AMD)
 You can only use the local setting file as entry.  
 eg. If you use English, and you will use `local/en.js`
 
@@ -21,7 +21,7 @@ requirejs.config({
 });
 ```
 
-##### way 3: Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
+#### way 3: Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
 You can only use the local setting file as entry.  
 eg. If you use Chinese, and you will use `local/zh_CN.js`
 
@@ -33,10 +33,12 @@ seajs.config({
 });
 ```
 
+***
+
 ## Initialize Form Validation
 You can use JS initialization or DOM bindings, even mixed two way.
 
-##### way 1: DOM bindings
+#### way 1: DOM bindings
 ```html
 <form id="form1" action="register.php">
     <label>Email</label><input type="email" name="email" data-rule="required;email">
@@ -44,7 +46,7 @@ You can use JS initialization or DOM bindings, even mixed two way.
 </form>
 ```
 
-##### way 2: JS initialization
+#### way 2: JS initialization
 ```html
 <form id="form1" action="register.php">
     <label>Email</label><input type="email" name="email">
@@ -61,7 +63,7 @@ $('#form1').validator({
 });
 ```
 
-##### way 3: DOM bindings with JS initialization
+#### way 3: DOM bindings with JS initialization
 ```html
 <form id="form1" action="register.php">
     <label>Email</label><input type="email" name="email" data-rule="required;email">
@@ -71,6 +73,8 @@ $('#form1').validator({
 ```js
 $('#form1').validator();
 ```
+
+***
 
 ## Submit Form
 - If you initialization form validation by DOM bindings (like above example), this will be a native submit (page will reload after the submiting).  
