@@ -21,7 +21,7 @@ requirejs.config({
 
 ##### Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
 You can only use the local setting file as entry.  
-eg. If you use English, and you will use `local/zh_CN.js`
+eg. If you use Chinese, and you will use `local/zh_CN.js`
 ```js
 seajs.config({
     alias: {
