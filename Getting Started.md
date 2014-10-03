@@ -1,4 +1,3 @@
-## niceValidator Usage
 ### 1. Include Resources
 Before using this plug-in, ensure that you have included [jQuery](http://jquery.com/), requires 1.7 or later.  
 
