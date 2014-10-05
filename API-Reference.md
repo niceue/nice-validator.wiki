@@ -1,58 +1,67 @@
-**debug** `{Number | Boolean}`  
-默认：0  
-是否启用调试模式，可用值:
-  * 0 || false: 关闭调试信息</li>
-  * 1 || true: 启用调试信息</li>
-  * 2: 启用调试信息，并且不论表单是否验证成功都提交表单，便于对比后端的验证</li>
+### debug  `Number | Boolean]`
+Whether to enable debug mode, the available values:  
+`0` | `false`: Close debugging information  
+`1` | `true`:  Enable debug information  
+`2`: Enable debug information, and regardless of the form to verify that success would submit the form, to facilitate comparison of the back-end verification
 
-***
 
-**timely** `{Number | Boolean}`  
-默认：2  
-是否启用实时验证，可用值:  
+### timely `Number | Boolean`
+Whether to enable real-time validation, the available values:  
+`0` | `false`: Off the real-time verification, will only be validated when the form is submitted  
+`1` | `true`:  ***Default***. Enable real-time validation, field will be validated when focusout  
+`2`: Enable real-time validation, validate the field while inputing
 
-  * 0 || false: 关闭实时验证，将只在提交表单的时候进行验证</li>
-  * 1 || true: 启用实时验证，在字段失去焦点后验证该字段</li>
-  * 2: 启用实时验证，在输入的同时验证该字段</li>
 
-***
+### theme `String`
+Default: `"default"`  
+Theme name, used to set a theme style  
 
-**stopOnError** `{Boolean}`  
-默认：false  
-是否在验证出错时停止继续验证  
 
-***
+### stopOnError `Boolean`
+Default: `false`  
+Whether to stop the continued validation when validation error  
 
-**ignore** `{jqSelector}`  
-指定需要忽略验证的元素的jQuery选择器，Example:   
-```js
-$('form').validator({
-    ignore: ':hidden'
-});
-```
 
-***
+### focusInvalid `Boolean`
+Default: `true`  
+Whether to automatically make the first mistake of the input box to get focus  
 
-**rules** `{Object}`  
-自定义用于当前实例的规则，Example:   
+
+### focusCleanup `Boolean`   
+Default: `false`  
+Whether to clear the message when the input box has focus  
+
+
+### ignore `jqSelector`
+Specify jQuery selector, the selected elements are ignored verified  
+
+
+### display `display(element)`  
+Custom the name to replace the {0} in a message  
+
+
+### rules `Object`  
+Custom rules for the current instance  
 ```js
 $('form').validator({
     rules: {
-        myRule: function(el, field, param){
+        //自定义验证函数，具有最大的灵活性，没有什么不能验证
+        myRule: function(el, param, field){
             //do something...
         },
-        another: [/^\w* $/, '请输入字母或下划线']
+        //简单配置正则及错误消息，及其方便
+        another: [/^\w*$/, '请输入字母或下划线']
     },
     fields: {
-        'foo': required;myRule[param];another'
+        //调用前面定义的两个规则
+        foo: 'required; myRule[param]; another'
     }
 });
 ```
 
-***
 
-**messages** `{Object}`  
-自定义用于当前实例的消息，Example:  
+### messages `Object`  
+Custom messages for the current instance  
 ```js
 $('form').validator({
     messages: {
@@ -65,60 +74,89 @@ $('form').validator({
 });
 ```
 
-***
 
-**fields** `{Object}`  
-待验证的字段集合，键为字段的name值或者"#"+字段id。有两种用法：  
-  1. 快捷字符串传参："name": "fieldLabel:rule1;rule2;rule3..."，其中fieldLabel可选，用于替换错误消息中的字段名字   
-  2. 对象传参:  
-```js
-fields: {
-    "name": {
-        rule: "fieldLabel:rule1;rule2;rule3...",
-        msg: {
-            rule1: "",
-            rule2: "",
-            rule3: "",
-            ...
-        },
-        tip: "",
-        ok: "",
-        timely: false,
-        target: ""
-    }
-}
-```
+### fields `Object`  
 
-  * fields[name].rule `{String}`  
-        字段的验证规则，多个规则用分号（;）分隔，支持使用方括号（[ ]）或者圆括号（( )）传参。
-  * fields[name].msg `{Object}`  
-        自定义字段中每个规则的错误消息
-  * fields[name].tip `{String}`  
-        自定义获得焦点时的友好提示信息
-  * fields[name].ok `{String}`  
-        自定义字段验证成功后显示的消息
-  * fields[name].timely `{Boolean}`  
-        是否启用实时验证，默认值继承自options的timely参数
-  * fields[name].target `{jqSelector}`  
-        验证当前字段，但是实际上在target的元素上提示错误消息，  
-        如果目标元素是消息的容器，即有className:"msg-box"，那么依据消息容器的配置来显示；  
-        其他情况下都是以target元素为基准点，插入一条消息
-        
+fields[key].**rule** `String`  
+Field validation rules, more rules with a semicolon `;` separated, support the use of square brackets `[]` or parentheses `()` the Senate
 
-***
+fields[key].**msg** `String | Object`  
 
-**valid(form)** `{Function}`  
-表单验证成功后的回调，有一个参数：当前表单对象，支持事件绑定
+fields[key].**tip** `String`  
 
-***
+fields[key].**ok** `String`  
 
-**invalid(form)** `{Function}`  
-表单验证失败后的回调，有一个参数：当前表单对象，支持事件绑定
-**debug** `{Number | Boolean}`  
-默认：0  
-是否启用调试模式，可用值:
-  * 0 || false: 关闭调试信息</li>
-  * 1 || true: 启用调试信息</li>
-  * 2: 启用调试信息，并且不论表单是否验证成功都提交表单，便于对比后端的验证</li>
+fields[key].**display** `String | Function`  
 
-***
+fields[key].**msgWrapper** `String`  
+
+fields[key].**msgMaker** `Function`  
+
+fields[key].**msgClass** `String`  
+
+fields[key].**msgStyle** `String`  
+
+fields[key].**dataFilter** `Function`  
+
+fields[key].**valid** `Function`  
+
+fields[key].**invalid** `Function`  
+
+fields[key].**must** `Boolean`  
+
+fields[key].**timely** `Number | Boolean`  
+
+fields[key].**target** `String`  
+
+
+### beforeSubmit `beforeSubmit(form)` 
+
+
+### dataFilter `dataFilter(data)` 
+
+
+### valid `valid(form)` 
+
+
+### invalid `invalid(form, errors)` 
+
+Theme Options
+
+### defaultMsg `String` 
+Default: `"{0} is not valid."`
+
+### loadingMsg `String` 
+Default: `"Validating..."`
+
+### showOk `String | Boolean` 
+Default: `true`
+
+### validClass `String` 
+Default: `"n-valid"`
+
+### invalidClass `String` 
+Default: `"n-invalid"`
+
+### formClass `String` 
+Default: `""`
+
+### msgClass `String` 
+Default: `""`
+
+### msgStyle `String` 
+Default: `""`
+
+### msgWrapper `String` 
+Default: `"span"`
+
+### msgMaker `msgMaker(obj)` 
+Default: internal
+
+### msgIcon `String` 
+Default: `"<span class="n-icon"></span>"`
+
+### msgShow `msgShow($msgbox, type)` 
+Default: null
+
+### msgHide `msgHide($msgbox, type)` 
+Default: null
