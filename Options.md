@@ -1,14 +1,16 @@
 ### debug  `Number | Boolean]`
+Default: `0`  
 Whether to enable debug mode, the available values:  
-`0` | `false`: Close debugging information  
-`1` | `true`:  Enable debug information  
+`0`: Close debugging information  
+`1`:  Enable debug information  
 `2`: Enable debug information, and regardless of the form to verify that success would submit the form, to facilitate comparison of the back-end verification
 
 
 ### timely `Number | Boolean`
+Default: `1`  
 Whether to enable real-time validation, the available values:  
-`0` | `false`: Off the real-time verification, will only be validated when the form is submitted  
-`1` | `true`:  ***Default***. Enable real-time validation, field will be validated when focusout  
+`0`: Off the real-time verification, will only be validated when the form is submitted  
+`1`: Enable real-time validation, field will be validated when focusout  
 `2`: Enable real-time validation, validate the field while inputing
 
 
@@ -33,6 +35,7 @@ Whether to clear the message when the input box has focus
 
 
 ### ignore `jqSelector`
+Default: `""`  
 Specify jQuery selector, the selected elements are ignored verified  
 
 
@@ -45,15 +48,15 @@ Custom rules for the current instance
 ```js
 $('form').validator({
     rules: {
-        //自定义验证函数，具有最大的灵活性，没有什么不能验证
+        // Custom validation function
         myRule: function(el, param, field){
             //do something...
         },
-        //简单配置正则及错误消息，及其方便
-        another: [/^\w*$/, '请输入字母或下划线']
+        // Configuration regular and error messages
+        another: [/^\w*$/, 'Please enter the letters or underscore.']
     },
     fields: {
-        //调用前面定义的两个规则
+        // Call two rules previously defined
         foo: 'required; myRule[param]; another'
     }
 });
@@ -65,8 +68,8 @@ Custom messages for the current instance
 ```js
 $('form').validator({
     messages: {
-        required: "请填写该字段",
-        email: "请检查邮箱格式",
+        required: "Please fill in this field",
+        email: "Please enter a valid email address.",
     },
     fields: {
         'email': 'required;email;'
@@ -76,6 +79,27 @@ $('form').validator({
 
 
 ### fields `Object`  
+Collection of fields to be verified, the key is input name or # + input id. There are two ways:  
+1. Pass a rule string: `"display: rule1;rule2;...rulen"` Which `display:` is Optional, used to replace the `{0}` of message string.  
+2. Pass a object:  
+```js
+fields: {
+    name: {
+        rule: "name: required; rule2; rule3",
+        msg: {
+            required: "Please fill in your name",
+            rule2: "{0} xxxx",
+            rule3: "{0} xxxx"
+        },
+        tip: "Fill real name can help a friend find you",
+        ok: "",
+        timely: false,
+        target: "#msg_holder"
+    },
+    email: "required; email",
+    mobile: "mobile"
+}
+```
 
 fields[key].**rule** `String`  
 Field validation rules, more rules with a semicolon `;` separated, support the use of square brackets `[]` or parentheses `()` the Senate
@@ -110,53 +134,106 @@ fields[key].**target** `String`
 
 
 ### beforeSubmit `beforeSubmit(form)` 
+Callback before submiting the form.  
 
 
 ### dataFilter `dataFilter(data)` 
+Use `dataFilter`, can convert the ajax results to niceValidator supported formats
 
 
 ### valid `valid(form)` 
+Callback after successful form validation.  
 
 
 ### invalid `invalid(form, errors)` 
+Callback after failed form validation.  
 
+
+***
 Theme Options
+***
+
 
 ### defaultMsg `String` 
-Default: `"{0} is not valid."`
+Default: `"{0} is not valid."`  
+Default error messages  
+
 
 ### loadingMsg `String` 
-Default: `"Validating..."`
+Default: `"Validating..."`  
+Asynchronous loading tips  
+
 
 ### showOk `String | Boolean` 
-Default: `true`
+Default: `true`  
+Whether to show success tips (Note: the premise is that had pass ok parameter). 
+If set to false, will simply hidden messages. 
+If you pass a string, the validation is successful, it will prompt the message, if set to an empty string, will show only a successful icon.  
+
 
 ### validClass `String` 
-Default: `"n-valid"`
+Default: `"n-valid"`  
+When the field is valid, will add the class name to input box  
+
 
 ### invalidClass `String` 
-Default: `"n-invalid"`
+Default: `"n-invalid"`  
+When the field is invalid, will add the class name to input box 
+
 
 ### formClass `String` 
-Default: `""`
+Default: `""`  
+Theme Styles namespace. Will add to form.
+
 
 ### msgClass `String` 
-Default: `""`
+Default: `""`  
+A class name that added to the message wrapper.  
+
 
 ### msgStyle `String` 
-Default: `""`
+Default: `""`  
+css styles that added to the message wrapper.  
+
 
 ### msgWrapper `String` 
-Default: `"span"`
+Default: `"span"`  
+The tag name of the message wrapper.
+
 
 ### msgMaker `msgMaker(obj)` 
-Default: internal
+Default: internal  
+Message maker, can be used to customize the message structure.  
+The following code:  
+```js
+$('#form').validator({
+    fields: {
+        'user[name]': 'required;username'
+        ,'user[pwd]': 'required;password'
+    },
+    msgWrapper: 'div',
+    msgMaker: function(opt){
+        return '<span class="'+ opt.type +'">' + opt.msg + '</span>';
+    }
+});
+```
+Finally automatically generated message is:  
+```html
+<div class="msg-box n-right" for="user[name]">
+    <span class="n-error">Please fill this field.</span>
+</div>
+```
 
 ### msgIcon `String` 
-Default: `"<span class="n-icon"></span>"`
+Default: `"<span class="n-icon"></span>"`  
+Icon template.  
+
 
 ### msgShow `msgShow($msgbox, type)` 
-Default: null
+Default: null  
+Message is displayed before the callback.  
+
 
 ### msgHide `msgHide($msgbox, type)` 
-Default: null
+Default: null  
+Message is hidden before the callback.
