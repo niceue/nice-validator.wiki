@@ -1,4 +1,4 @@
-## Include niceValidator
+# Include niceValidator
 First of all, ensure that you had included [jQuery](http://jquery.com/) (1.7+).  
 Then you can choose one of the following three ways to include plug-in:  
 
@@ -35,7 +35,7 @@ seajs.config({
 
 ***
 
-## Initialize Form Validation
+# Initialize Form Validation
 You can use JS initialization or DOM bindings, even mixed two way.
 
 #### way 1: DOM bindings
@@ -76,7 +76,7 @@ $('#form1').validator();
 
 ***
 
-## Submit Form
+# Submit Form
 - If you initialization form validation by DOM bindings (like above example), this will be a native submit (page will reload after the submiting).  
 - If you use `valid` parameter or `valid.form` event, form will not be automatically submited after the form is valid. you should submit the form by yourself. Use native submit or ajax submit ? Look at your needs. For example:
 ```js
