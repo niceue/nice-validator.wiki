@@ -41,16 +41,20 @@ You can use JS initialization or DOM bindings, even mixed two way.
 #### way 1: DOM bindings
 ```html
 <form id="form1" action="register.php">
-    <label>Email</label><input type="email" name="email" data-rule="required;email">
-    <label>Password</label><input type="password" name="pwd" data-rule="required;length(6~16)">
+    <label>Email</label>
+    <input type="email" name="email" data-rule="required;email">
+    <label>Password</label>
+    <input type="password" name="pwd" data-rule="required;length(6~16)">
 </form>
 ```
 
 #### way 2: JS initialization
 ```html
 <form id="form1" action="register.php">
-    <label>Email</label><input type="email" name="email">
-    <label>Password</label><input type="password" name="pwd">
+    <label>Email</label>
+	<input type="email" name="email">
+    <label>Password</label>
+	<input type="password" name="pwd">
 </form>
 ```
 Use the follow javascript:
@@ -66,8 +70,10 @@ $('#form1').validator({
 #### way 3: DOM bindings with JS initialization
 ```html
 <form id="form1" action="register.php">
-    <label>Email</label><input type="email" name="email" data-rule="required;email">
-    <label>Password</label><input type="password" name="pwd" data-rule="required;length(6~16)">
+    <label>Email</label>
+	<input type="email" name="email" data-rule="required;email">
+    <label>Password</label>
+	<input type="password" name="pwd" data-rule="required;length(6~16)">
 </form>
 ```
 ```js
