@@ -40,7 +40,7 @@ Specify jQuery selector, the selected elements are ignored verified
 
 
 ### display `display(element)`  
-Custom the name to replace the {0} in a message  
+Custom the display name to replace the {0} in message string  
 
 
 ### rules `Object`  
@@ -101,36 +101,64 @@ fields: {
 }
 ```
 
-fields[key].**rule** `String`  
+*fields[key]*. **rule** `String`  
 Field validation rules, more rules with a semicolon `;` separated, support the use of square brackets `[]` or parentheses `()` the Senate
 
-fields[key].**msg** `String | Object`  
 
-fields[key].**tip** `String`  
+*fields[key]*. **msg** `String | Object`  
+Custom fields for each rule error message  
 
-fields[key].**ok** `String`  
 
-fields[key].**display** `String | Function`  
+*fields[key]*. **tip** `String`  
+Custom friendly tip when the field is focus.  
 
-fields[key].**msgWrapper** `String`  
 
-fields[key].**msgMaker** `Function`  
+*fields[key]*. **ok** `String`  
+Custom friendly message when the field is valid. 
 
-fields[key].**msgClass** `String`  
 
-fields[key].**msgStyle** `String`  
+*fields[key]*. **display** `String | Function`  
+Custom the display name to replace the {0} in message string  
 
-fields[key].**dataFilter** `Function`  
 
-fields[key].**valid** `Function`  
+*fields[key]*. **msgWrapper** `String`  
+The tag name of the message wrapper.  
 
-fields[key].**invalid** `Function`  
 
-fields[key].**must** `Boolean`  
+*fields[key]*. **msgMaker** `Function`  
+Message maker, can be used to customize the message structure.  
 
-fields[key].**timely** `Number | Boolean`  
 
-fields[key].**target** `String`  
+*fields[key]*. **msgClass** `String`  
+A class name that added to the message wrapper.  
+
+
+*fields[key]*. **msgStyle** `String`  
+CSS styles that added to the message wrapper.  
+
+
+*fields[key]*. **dataFilter** `Function`  
+Use `dataFilter`, can convert the ajax results to niceValidator supported formats.  
+
+
+*fields[key]*. **valid** `Function`  
+Callback after successful field validation.  
+
+
+*fields[key]*. **invalid** `Function`  
+Callback after failed field validation.  
+
+
+*fields[key]*. **must** `Boolean`  
+Whether to mandatory verify the field.  
+
+
+*fields[key]*. **timely** `Number | Boolean`  
+Whether to enable real-time validation.  
+
+
+*fields[key]*. **target** `String`  
+Verify the current field, but in fact prompts an error message on the target element.  
 
 
 ### beforeSubmit `beforeSubmit(form)` 
@@ -138,7 +166,7 @@ Callback before submiting the form.
 
 
 ### dataFilter `dataFilter(data)` 
-Use `dataFilter`, can convert the ajax results to niceValidator supported formats
+Use `dataFilter`, can convert the ajax results to niceValidator supported formats.  
 
 
 ### valid `valid(form)` 
@@ -193,7 +221,7 @@ A class name that added to the message wrapper.
 
 ### msgStyle `String` 
 Default: `""`  
-css styles that added to the message wrapper.  
+CSS styles that added to the message wrapper.  
 
 
 ### msgWrapper `String` 
