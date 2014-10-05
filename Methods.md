@@ -1,0 +1,2 @@
+1. The following API description, using the `$form` jQuery object instead of form elements, specifically based on your actual usage scenarios to determine.  
+2. All methods use `validator()` to a proxy method call, which returns the values ​​are jQuery wrapper object, you can continue the chain calls.
