@@ -45,6 +45,8 @@ Specify jQuery selector, the selected elements are ignored verified
 ### display `display(element)`  
 Custom the display name to replace the {0} in message string  
 
+### target `target(element)`  
+Use function to dynamically obtain target 
 
 ### rules `Object`  
 Custom rules for the current instance  
