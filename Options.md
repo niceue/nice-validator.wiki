@@ -11,8 +11,8 @@ Default: `1`
 Whether to enable real-time validation, the available values:  
 `0`: Off the real-time verification, will only be validated when the form is submitted  
 `1`: Enable real-time validation, field will be validated when **focusout**  
-`2`: Enable real-time validation, validate the field while **input**
-`3`: Enable real-time validation, field will be validated when **input** and **focusout** 
+`2`: Enable real-time validation, validate the field while **input**  
+`3`: Enable real-time validation, field will be validated when **input** and **focusout**  
 
 
 ### theme `String`
