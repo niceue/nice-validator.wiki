@@ -28,7 +28,7 @@ eg. If you use Chinese, and you will use `local/zh_CN.js`
 ```js
 seajs.config({
     alias: {
-        validator: 'path/to/validator/local/zh_CN.js'
+        validator: 'path/to/validator/local/zh_CN'
     }
 });
 ```
