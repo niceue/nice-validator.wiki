@@ -134,7 +134,7 @@ $('form').validator('showMsg', '#mobile', {
 });
 ```
 
-### `instance`.hideMsg( element [,obj] )
+### `instance`.hideMsg( element [, obj] )
 Hide the message of a field element.  
 `@param` {*Element* | *jqSelector*}  
 `@param` {*Object*}  
