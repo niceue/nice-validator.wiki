@@ -33,6 +33,9 @@ Whether to automatically make the first mistake of the input box to get focus
 Default: `false`  
 Whether to clear the message when the input box has focus  
 
+### ignoreBlank `Boolean`   
+Default: `false`  
+When the field has no value, whether to ignore verification
 
 ### ignore `jqSelector`
 Default: `""`  
