@@ -101,6 +101,6 @@ $('#form1').validator({
 Another example that use `valid.form` event to submit form.
 ```js
 $('#form1').on('valid.form', function(e){
-    $(e.target).ajaxSubmit();
+    $(this).ajaxSubmit();
 });
 ```
