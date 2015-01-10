@@ -60,16 +60,12 @@ $('#username').on('invalid.rule', function(e, ruleName){
 ## Publish
 
 ### `.trigger("validate")`
-Verify the selected field.
 ```js
+// Verify the selected field.
 $('#username').trigger("validate");
-```
-Verify the selected form.
-```js
+// Verify the selected form.
 $('#form').trigger("validate");
-```
-Verify the selected area.
-```js
+// Verify the selected area.
 $('#area').trigger("validate");
 ```
 
