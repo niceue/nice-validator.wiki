@@ -28,7 +28,7 @@ $("#form").validator({
 });
 ```
 
-#### Usage
+## Usage
 ###### `"display: rule1;rule2(p1, p2); ...rulen(1~9)"`
 1. In front of the display: is optional and is used to replace the field name in the error message is displayed.
 2. Rule1 ~ rulen representative the rules, and each rule end up with a semicolon, only the last rule does not need a semicolon.
