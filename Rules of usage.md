@@ -1,4 +1,4 @@
-## Rule  
+
 #### Use rules in the DOM
 ```html
 <input name="demo" data-rule="required;email;remote(/path/to/server)">
