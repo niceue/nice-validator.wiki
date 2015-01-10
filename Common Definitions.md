@@ -1,6 +1,5 @@
 ## Rule  
 #### Use rules in the DOM
-###### `data-rule="rule1; rule2(p1, p2); ...rulen(1~9);"`
 ```html
 <input name="demo" data-rule="required;email;remote(/path/to/server)">
 ```
