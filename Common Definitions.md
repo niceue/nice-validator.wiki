@@ -11,6 +11,22 @@ $("#form").validator({
     }
 });
 ```
+#### Define a rule in the DOM
+###### `data-rule-* = "[RegExp, 'errorMessage']"`
+```html
+<input name="demo" data-rule="required; xxx" data-rule-xxx="[/^\d{6}$/, 'Please enter 6 digits.']">
+```
+#### Define a rule in the JS
+```js
+$("#form").validator({
+    rules: {
+        xxx: [/^\d{6}$/, 'Please enter 6 digits.']
+    },
+    fields: {
+        demo: "required; xxx"
+    }
+});
+```
 
 #### Delimiter
 `:`  The colon separate the display and rules.  
@@ -42,19 +58,3 @@ $("#form").validator({
 4. If a rule is defined as can pass parameters, then all parameters need to use parentheses "()" or brackets "[]" quotes;
 5. If there are multiple parameters, you will need to use the "comma + space" between each parameter separated
 
-#### Define a rule in the DOM
-###### `data-rule-* = "[RegExp, 'errorMessage']"`
-```html
-<input name="demo" data-rule="required; xxx" data-rule-xxx="[/^\d{6}$/, 'Please enter 6 digits.']">
-```
-#### Define a rule in the JS
-```js
-$("#form").validator({
-    rules: {
-        xxx: [/^\d{6}$/, 'Please enter 6 digits.']
-    },
-    fields: {
-        demo: "required; xxx"
-    }
-});
-```
