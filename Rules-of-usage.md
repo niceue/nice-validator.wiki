@@ -42,7 +42,7 @@ $("#form").validator({
 <!-- the message is : "Username is required."  -->
 <input name="foo" data-rule="Username: required;email" data-msg-required="{0} is required.">
 ``` 
-`;`  The semicolon separate multiple rule.  
+`;`  The semicolon separate multiple rules.  
 ```html
 <input name="foo" data-rule="required;email;">
 ``` 
