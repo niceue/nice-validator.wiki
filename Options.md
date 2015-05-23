@@ -45,9 +45,28 @@ Specify jQuery selector, the selected elements are ignored verified
 
 ### display `display(element)`  
 Custom the display name to replace the {0} in message string  
+```js
+$('form').validator({
+    display: function(element){
+        return $(element).closest('.form-item').children('label:eq(0)').text();
+    }
+});
+```
 
 ### target `target(element)`  
 Use function to dynamically obtain target 
+```js
+$('form').validator({
+    target: function(element){
+        var $formitem = $(element).closest('.form-item'),
+            $msgbox = $formitem.find('span.msg-box');
+        if (!$msgbox.length) {
+            $msgbox = $('<span class="msg-box"></span>').appendTo($formitem);
+        }
+        return $msgbox;
+    }
+});
+```
 
 ### rules `Object`  
 Custom rules for the current instance  
@@ -262,6 +281,9 @@ Finally automatically generated message is:
 Default: `"<span class="n-icon"></span>"`  
 Icon template.  
 
+### msgArrow `String` 
+Default: `""`  
+Message arrow template.  
 
 ### msgShow `msgShow($msgbox, type)` 
 Default: null  
