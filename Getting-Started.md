@@ -23,12 +23,12 @@ requirejs.config({
 
 #### way 3: Included by [Sea.js](http://seajs.org/docs/en.html) (CMD)
 You can only use the local setting file as entry.  
-eg. If you use Chinese, and you will use `local/zh_CN.js`
+eg. If you use Chinese, and you will use `local/zh-CN.js`
 
 ```js
 seajs.config({
     alias: {
-        validator: 'path/to/validator/local/zh_CN'
+        validator: 'path/to/validator/local/zh-CN'
     }
 });
 ```
