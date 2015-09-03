@@ -6,7 +6,7 @@ Then you can choose one of the following three ways to include plug-in:
 Just add a script, pass a parameter named "local", and the value is your local filename.
 
 ```html
-<script src="path/to/validator/jquery.validator.js?local=en"></script>
+<script src="path/to/nice-validator/jquery.validator.js?local=en"></script>
 ```
 
 #### way 2: Included by [RequireJS](http://requirejs.org/) (AMD)
@@ -16,7 +16,7 @@ eg. If you use English, and you will use `local/en.js`
 ```js
 requirejs.config({
     paths: {
-        validator: 'path/to/validator/local/en'
+        validator: 'path/to/nice-validator/local/en'
     }
 });
 ```
@@ -28,7 +28,7 @@ eg. If you use Chinese, and you will use `local/zh-CN.js`
 ```js
 seajs.config({
     alias: {
-        validator: 'path/to/validator/local/zh-CN'
+        validator: 'path/to/nice-validator/local/zh-CN'
     }
 });
 ```
