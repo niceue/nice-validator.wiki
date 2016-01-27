@@ -54,8 +54,8 @@ $('#form1').validator({
 
 ### `$input`.isValid( callback, checkOnly )
 Check whether a field is valid.  
-`@param` {*Function*} callback 
-`@param` {*Boolean*} checkOnly  set true to prevent show error message 
+`@param` {*Function*} callback  
+`@param` {*Boolean*} checkOnly  , set true to prevent show error message  
 `@return` {*Boolean* | *undefined*}  
 `@example`:  
 ```js
@@ -87,7 +87,7 @@ if ( $('#mobile').isValid() ) {
 } 
 ```
 
-### `$area`.isValid( callback )
+### `$area`.isValid( callback, checkOnly )
 Check whether an area is valid.  
 `@param` {*Function*} callback  
 `@return` {*Boolean* | *undefined*}  
