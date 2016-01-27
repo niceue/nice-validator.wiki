@@ -92,7 +92,7 @@ validate(name1, #id2)
     </tr>
     <tr>
         <td>filter</td>
-        <td>filter input</td>
+        <td>filter input (default: XSS strings)</td>
         <td>
 filter<br>
 filter(string|RegExp)
