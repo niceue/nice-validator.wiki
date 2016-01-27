@@ -234,6 +234,11 @@ Default: `"n-invalid"`
 When the field is invalid, will add the class name to input box 
 
 
+### bindClassTo `String` 
+Default: `":input"`  
+pass a jqSelector to set the place where validClass or invalidClass binding to
+
+
 ### formClass `String` 
 Default: `""`  
 Theme Styles namespace. Will add to form.
