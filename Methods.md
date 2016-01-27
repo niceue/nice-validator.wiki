@@ -16,8 +16,8 @@ $('#form1').validator({
     rules: {
         username: function(element, params){
             return this.test(element, 'email')
-				|| this.test(element, 'mobile')
-				|| 'You can enter user name or phone number';
+                || this.test(element, 'mobile')
+                || 'You can enter user name or phone number';
         }
     },
     messages: {
@@ -47,7 +47,7 @@ $('#form1').validator({
 Same as:  
 ```js
 $('#form1').validator({
-	valid: validCallback
+    valid: validCallback
 });
 ```
 
@@ -58,13 +58,20 @@ Check whether a field is valid.
 `@return` {*Boolean* | *undefined*}  
 `@example`:  
 ```js
-// You should use a callback to obtain verification results.
-$('#mobile').isValid(function(v){
-    if (v) {
+$('#mobile').isValid(function(){
+    // field is valid
+    // some code
+});
+// using a callback to obtain validation results.
+$('#mobile').isValid(function(result){
+    if (result === true) {
         // do something
     }
+    else {
+
+    }
 });
-// If there are no ajax verification. 
+// If there are no ajax validation. 
 // You can also use the following method.
 if ( $('#mobile').isValid() ) {
     // do something
