@@ -10,6 +10,7 @@
 		<td>
 		required<br>
 		required(anotherRule)<br>
+                required(jqSelector)<br>
 		required(not, -1)<br>
 		required(from, .contact)<br>
 		</td>
@@ -78,6 +79,7 @@
 		remote(get:server.php)<br>
 		remote(server.php, name1, name2)<br>
 		remote(server.php, proxy1:name1, proxy2:#id2)<br>
+                remote(server.php, foo=1&bar=2, name1, proxy2:name2, ...)<br>
 		</td>
 	</tr>
 </table>
