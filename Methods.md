@@ -52,9 +52,10 @@ $('#form1').validator({
 ```
 
 
-### `$input`.isValid( callback )
+### `$input`.isValid( callback, checkOnly )
 Check whether a field is valid.  
-`@param` {*Function*} callback  
+`@param` {*Function*} callback 
+`@param` {*Boolean*} checkOnly  set true to prevent show error message 
 `@return` {*Boolean* | *undefined*}  
 `@example`:  
 ```js
@@ -62,6 +63,13 @@ $('#mobile').isValid(function(){
     // field is valid
     // some code
 });
+
+// not show error message
+$('#mobile').isValid(function(){
+    // field is valid
+    // some code
+}, true);
+
 // using a callback to obtain validation results.
 $('#mobile').isValid(function(result){
     if (result === true) {
@@ -71,6 +79,7 @@ $('#mobile').isValid(function(result){
 
     }
 });
+
 // If there are no ajax validation. 
 // You can also use the following method.
 if ( $('#mobile').isValid() ) {
