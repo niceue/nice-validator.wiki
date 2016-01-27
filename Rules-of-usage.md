@@ -30,10 +30,10 @@ $("#form").validator({
 
 ## Usage
 ###### `"display: rule1;rule2(p1, p2); ...rulen(1~9)"`
-1. In front of the display: is optional and is used to replace the field name in the error message is displayed.
-2. Rule1 ~ rulen representative the rules, and each rule end up with a semicolon, only the last rule does not need a semicolon.
-3. Unlimited number of rules, the first rule is to verify the front.
-4. If a rule is defined as can pass parameters, then all parameters need to use parentheses "()" or brackets "[]" quotes;
+1. The "display:" is optional and used to replace the "{0}" in an error message.
+2. Rule1~rulen representative rules, and each rule end up with a semicolon, only the last rule does not need a semicolon.
+3. Unlimited number of rules, the more forward more priority.
+4. If a rule is defined as passable parameters, then all parameters need to use parentheses "()" or brackets "[]";
 5. If there are multiple parameters, you will need to use the "comma + space" between each parameter separated
 
 #### Delimiter
